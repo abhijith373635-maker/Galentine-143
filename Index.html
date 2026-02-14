@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Galentine? 💖</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: #fff0f5;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.section {
+  display: none;
+  padding: 60px 20px;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  color: #ff4d88;
+  font-size: 40px;
+}
+
+button {
+  padding: 12px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  margin: 10px;
+}
+
+.primary {
+  background: #ff4d88;
+  color: white;
+}
+
+.secondary {
+  background: #d8b4f8;
+  color: white;
+  position: relative;
+}
+
+.card-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  width: 220px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.heart {
+  position: fixed;
+  top: -10px;
+  color: #ff4d88;
+  font-size: 20px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section active" id="home">
+  <h1>Will you be my Galentine? 💕</h1>
+  <p>Because life is better with my bestie ✨</p>
+  <button class="primary" onclick="nextSection('love')">Start Here 💖</button>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section" id="love">
+  <h1>Why I love our friendship 💌</h1>
+  <div class="card-container">
+    <div class="card">😂 Chaotic laughs and endless gossip</div>
+    <div class="card">🎀 Late night talks</div>
+    <div class="card">🌸 You understand me always</div>
+    <div class="card">💅 Always hyping me up</div>
+  </div>
+  <button class="primary" onclick="nextSection('question')">One more thing…</button>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section" id="question">
+  <h1>So… will you be my Galentine? 💖</h1>
+  <button class="primary" onclick="nextSection('yes')">YES, obviously!</button>
+  <button class="secondary" id="noBtn">No</button>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section" id="yes">
+  <h1>YAY! 🎉</h1>
+  <p>Galentine’s Date Confirmed 💕</p>
+  <p><strong>When:</strong> Whenever you want 💌</p>
+  <p><strong>Where:</strong> Our favorite spot 🌸</p>
+  <p>I like me better when I'm with you 💖</p>
+</div>
+
+<script>
+function nextSection(id) {
+  document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 200 - 100;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// Falling hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
